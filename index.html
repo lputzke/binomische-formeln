@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binomi-City</title>
+<meta name="claude:search" content="Übungstool zu den binomischen Formeln für Klasse 8: Formeln anwenden in Zwischenschritten und Terme faktorisieren, mit Fehlerdetektiv und Tafel-Modus. Für richtige Aufgaben wächst eine eigene Stadt mit Häusern, Café, Schule, Riesenrad und Stadion. Der Stand wird über einen Fortschrittscode gespeichert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fb,#141c26);--card:light-dark(#ffffff,#1d2733);--ink:light-dark(#22304a,#e6edf5);--mute:light-dark(#66738a,#9aa8ba);--line:light-dark(#dbe3ec,#2f3b4a);--sky:#bfe3f7;--coral:#ff8a76;--mint:#7cc8a0;--sun:#ffcf6e;--lav:#c9b8f0;--ok:light-dark(#2f9e68,#6fd3a0);--bad:light-dark(#d9534f,#ff8a80);--okbg:light-dark(#e3f6ec,#1c3b2d);--badbg:light-dark(#fde8e6,#43231f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:-1;opacity:.35}
+body::before{width:420px;height:420px;background:var(--sky);top:-140px;left:-120px}
+body::after{width:300px;height:300px;background:var(--lav);bottom:-110px;right:-80px;opacity:.25}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.m,.m i{font-family:"Cambria Math",Cambria,"STIX Two Math","Times New Roman",serif}
+.m{white-space:nowrap}.m sup{font-size:.62em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:1100px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.logo{font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0}
+.logo span{color:var(--coral)}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.city{width:100%;display:block;border-radius:22px;background:var(--sky)}
+.cityBox{position:relative;margin:8px 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.bigb{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 20px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.bigb b{font-size:22px}.bigb .m{font-size:20px;color:var(--mute)}
+.bigb:hover{border-color:var(--coral)}
+.code{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.code input{font:700 18px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:15em;max-width:100%}
+.code .cur{font-weight:800;font-size:20px;letter-spacing:.08em;color:var(--coral)}
+.small{font-size:14px;color:var(--mute)}
+.pri{background:var(--coral);color:#fff;font-weight:800}
+.sec{background:var(--card);border:2px solid var(--line);font-weight:700}
+h2{font-size:28px;line-height:1.1;margin:6px 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card .t{font-weight:800;font-size:19px}.card .m{font-size:21px}
+.stars{display:flex;gap:6px;flex-wrap:wrap}.stars button{flex:1;background:light-dark(#fff3d6,#3a3220);color:light-dark(#8a5a00,#ffd98a);font-weight:800;padding:8px 6px}
+.card.det{background:light-dark(#f1ecfd,#2a2440)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px clamp(14px,3vw,26px)}
+.q{font-size:clamp(30px,5vw,46px);text-align:center;margin:8px 0 14px}
+.st{border-top:1px dashed var(--line);padding:12px 0}
+.st.done{opacity:.75}
+.sh{font-weight:800;color:var(--mute);font-size:15px;margin-bottom:6px}
+.ln{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:clamp(20px,2.6vw,25px);margin:6px 0}
+.mi{font:22px "Cambria Math",Cambria,serif;width:6.2em;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.mi.ok{border-color:var(--ok);background:var(--okbg)}.mi.bad{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fb{margin-top:8px;padding:8px 12px;border-radius:12px;font-weight:600}
+.fb:empty{display:none}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.tip{background:light-dark(#eef4ff,#1f2a3d)}
+.ch{background:var(--bg);border:2px solid var(--line);font-size:21px;padding:6px 14px}
+.ch.sel{border-color:var(--coral);background:light-dark(#ffe9e4,#40261f)}
+.ch.ok{border-color:var(--ok);background:var(--okbg)}.ch.bad{border-color:var(--bad);background:var(--badbg)}
+.fw{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.lab{font:600 14px "Cambria Math",serif;color:var(--mute);visibility:hidden;height:18px}.showlab .lab{visibility:visible}
+.sgf{width:50px;height:50px;min-height:50px;border-radius:50%;padding:0;font:800 26px Nunito,sans-serif;background:var(--bg);border:2px solid var(--line)}.sgf.ok{border-color:var(--ok);background:var(--okbg)}.sgf.bad{border-color:var(--bad);background:var(--badbg)}
+.ca{color:#2f7ad8;font-weight:700}.cb{color:#e3762f;font-weight:700}
+.up{margin-top:12px;padding:12px 16px;border-radius:16px;background:light-dark(#fff3d6,#3a3220);font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sg{width:52px;font:800 24px Nunito,sans-serif;background:light-dark(#fff3d6,#3a3220)}
+.res{font-size:clamp(22px,3vw,30px);text-align:center;background:var(--okbg);border-radius:16px;padding:12px;margin-top:10px}
+.keys{display:flex;gap:6px;flex-wrap:wrap}.keys button{min-width:48px;font:22px "Cambria Math",serif;background:var(--bg);border:1px solid var(--line)}
+.prog{display:inline-flex;gap:5px;align-items:center}.prog i{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}.prog i.f{background:var(--coral)}
+.mini{height:110px;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-weight:800;box-shadow:0 8px 30px #0003;z-index:9;animation:pop .4s}
+@keyframes pop{from{transform:translate(-50%,30px);opacity:0}}
+.tboard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px clamp(14px,3vw,30px)}
+.tbig{font-size:clamp(40px,7vw,72px);text-align:center;margin:6px 0 10px}
+.tok{cursor:pointer;border-radius:10px;padding:0 4px}.tok:hover{background:light-dark(#eef4ff,#22304a)}.tok.bad{background:var(--badbg)}
+.tq{text-align:center;font-weight:800;font-size:clamp(20px,2.6vw,28px);margin:8px 0}.small2{font-weight:600;font-size:clamp(17px,2vw,22px);color:var(--mute)}
+.big2{font-size:20px;padding:10px 18px}
+.tl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 0;font-size:clamp(24px,3.2vw,36px)}
+.tlab{min-width:4.2em;text-align:right}
+.tbox{flex:1;min-width:220px;min-height:64px;border:3px dashed var(--line);border-radius:16px;cursor:pointer;display:flex;align-items:center;padding:4px 14px}
+.tbox:not(.on)::after{content:"Lösung zeigen";font:600 14px Nunito,sans-serif;color:var(--mute);margin-left:auto}
+.tbox.on{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.sel2{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.sel2 button.on{background:var(--coral);color:#fff}
+</style>
+<main id="app"><p>Binomi-City lädt …</p></main>
+
+<script>
+{
+/* ---------- Terme (Monome) ---------- */
+const M=(c,v={})=>({c,v:{...v}});
+const mul=(a,b)=>{const v={...a.v};for(const k in b.v)v[k]=(v[k]||0)+b.v[k];return M(a.c*b.c,v)};
+const sq=a=>mul(a,a);
+const scale=(a,k)=>M(a.c*k,a.v);
+const absM=a=>M(Math.abs(a.c),a.v);
+const vkey=a=>Object.keys(a.v).filter(k=>a.v[k]).sort().map(k=>k+a.v[k]).join('');
+const eq=(a,b)=>!!a&&!!b&&Math.abs(a.c-b.c)<1e-9&&vkey(a)===vkey(b);
+const hasV=a=>vkey(a)!=='';
+const num=c=>{let s=String(+(+c).toFixed(6));return s.replace('.',',').replace('-','−')};
+function fm(a,withOne){
+  const ks=Object.keys(a.v).filter(k=>a.v[k]).sort();
+  const vs=ks.map(k=>`<i>${k}</i>${a.v[k]>1?`<sup>${a.v[k]}</sup>`:''}`).join('');
+  let c=a.c,s='';if(c<0){s='−';c=-c}
+  if(!vs)return s+num(c);
+  return s+(Math.abs(c-1)<1e-9&&!withOne?'':num(c))+vs;
+}
+const simple=a=>(Math.abs(a.c-1)<1e-9&&Object.keys(a.v).length===1&&Object.values(a.v)[0]===1)||(!hasV(a)&&Number.isInteger(a.c));
+const pw=a=>simple(a)?`${fm(a)}<sup>2</sup>`:`(${fm(a)})<sup>2</sup>`;
+const W=s=>`<span class="m">${s}</span>`;
+function parse(s){
+  if(s==null)return null;
+  s=String(s).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[·*]/g,'').replace(/²/g,'^2').replace(/³/g,'^3').toLowerCase();
+  const m=s.match(/^([+-]?)(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)?|\.\d+)?((?:[a-z](?:\^?\d+)?)*)$/);
+  if(!m||(!m[2]&&!m[3]))return null;
+  let c=1;if(m[2]){if(m[2].includes('/')){const [p,q]=m[2].split('/');c=+p/+q}else c=+m[2]}
+  if(!isFinite(c))return null;
+  if(m[1]==='-')c=-c;
+  const v={};(m[3].match(/[a-z](?:\^?\d+)?/g)||[]).forEach(t=>{const e=t.length>1?+t.slice(1).replace('^',''):1;v[t[0]]=(v[t[0]]||0)+e});
+  return M(c,v);
+}
+/* Polynom als Liste von Monomen, Ausgabe mit Rechenzeichen */
+function poly(ts){return ts.map((t,i)=>i===0?fm(t):(t.c<0?' − ':' + ')+fm(absM(t))).join('')}
+
+/* ---------- Zufall ---------- */
+const R=n=>Math.floor(Math.random()*n);
+const pick=a=>a[R(a.length)];
+const rint=(a,b)=>a+R(b-a+1);
+const VARS=['x','y','z','m','n','p','r','s','t','k','u','v'];
+function pair(l){
+  const v=pick(VARS);let w=pick(VARS);while(w===v)w=pick(VARS);
+  const k=()=>rint(2,5),r=Math.random();
+  if(l<=1)return Math.random()<.8?[M(1,{[v]:1}),M(rint(1,12))]:[M(rint(2,12)),M(1,{[v]:1})];
+  if(l===2){
+    if(r<.5)return [M(k(),{[v]:1}),M(rint(1,9))];
+    if(r<.65)return [M(rint(2,9)),M(k(),{[v]:1})];
+    if(r<.85)return [M(1,{[v]:1}),M(k(),{[w]:1})];
+    return [M(k(),{[v]:1}),M(1,{[w]:1})];}
+  if(r<.7){let a=k(),b=k();return [M(a,{[v]:1}),M(b,{[w]:1})]}
+  if(r<.85)return [M(k(),{[v]:1}),M(pick([0.5,1.5]),{[w]:1})];
+  return [M(pick([0.5,1.5]),{[v]:1}),M(k(),{[w]:1})];
+}
+function expand(f,A,B){
+  if(f===3)return [sq(A),scale(sq(B),-1)];
+  return [sq(A),scale(mul(A,B),f===1?2:-2),sq(B)];
+}
+const prodHTML=(f,A,B,flip)=>f===1?`(${fm(A)} + ${fm(B)})<sup>2</sup>`:f===2?`(${fm(A)} − ${fm(B)})<sup>2</sup>`:flip?`(${fm(A)} − ${fm(B)})(${fm(A)} + ${fm(B)})`:`(${fm(A)} + ${fm(B)})(${fm(A)} − ${fm(B)})`;
+
+/* ---------- Bereiche ---------- */
+const AREAS={
+ A1:{k:'A',f:1,t:'1. binomische Formel',s:'(a + b)<sup>2</sup>'},
+ A2:{k:'A',f:2,t:'2. binomische Formel',s:'(a − b)<sup>2</sup>'},
+ A3:{k:'A',f:3,t:'3. binomische Formel',s:'(a + b)(a − b)'},
+ AM:{k:'A',f:0,t:'Gemischt üben',s:'1.? 2.? 3.? keine?'},
+ DA:{k:'DA',t:'Fehlerdetektiv',s:'Finde den Fehler'},
+ F1:{k:'F',f:1,t:'1. binomische Formel',s:'a<sup>2</sup> + 2ab + b<sup>2</sup>'},
+ F2:{k:'F',f:2,t:'2. binomische Formel',s:'a<sup>2</sup> − 2ab + b<sup>2</sup>'},
+ F3:{k:'F',f:3,t:'3. binomische Formel',s:'a<sup>2</sup> − b<sup>2</sup>'},
+ FM:{k:'F',f:0,t:'Gemischt üben',s:'1.? 2.? 3.? keine?'},
+ DF:{k:'DF',t:'Fehlerdetektiv',s:'Finde den Fehler'}};
+const KEYS=Object.keys(AREAS);
+
+/* ---------- Spielstand & Code ---------- */
+let st={pts:0,seed:R(16),cnt:{}};
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function encode(s){const p=Math.min(s.pts,16383),sd=s.seed%16,c=(p*7+sd*13+5)%128;let v=(p*16+sd)*128+c,o='';
+  for(let i=0;i<5;i++){o=AL[v%32]+o;v=Math.floor(v/32)}return o.slice(0,3)+'-'+o.slice(3)}
+function decode(str){const t=String(str).toUpperCase().replace(/[^A-Z0-9]/g,'');if(t.length!==5)return null;let v=0;
+  for(const ch of t){const i=AL.indexOf(ch);if(i<0)return null;v=v*32+i}
+  const c=v%128;v=Math.floor(v/128);const sd=v%16,p=Math.floor(v/16);
+  return (p*7+sd*13+5)%128===c?{pts:p,seed:sd,cnt:p===st.pts&&sd===st.seed?st.cnt:{}}:null}
+function save(){try{localStorage.setItem('binomicity_v1',JSON.stringify(st))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('binomicity_v1'));if(s&&typeof s.pts==='number'){st=s;st.seed%=16;st.cnt=st.cnt||{}}}catch(e){}}
+
+/* ---------- Stadt ---------- */
+const PAL=['#f6b3a3','#ffd79a','#b9dcf4','#c3e6bf','#dccbf3','#f8e09c','#b3d9d0','#f7c6dc'];
+const SEQ=['haus','baum','cafe','block','haus','park','schule','laden','hoch','baum','kino','haus','bib','block','feuer','hoch','cafe','rathaus'];
+const NAME={haus:'Wohnhaus',baum:'Bäume',cafe:'Café',block:'Wohnblock',park:'Park mit Brunnen',schule:'Schule',laden:'Laden',hoch:'Hochhaus',kino:'Kino',bib:'Bibliothek',feuer:'Feuerwache',rathaus:'Rathaus',riesen:'Riesenrad',stadion:'Stadion',turm:'Fernsehturm',zoo:'Eisdiele'};
+const UP={haus:2,block:4,hoch:5,baum:2,schule:1,laden:1,cafe:1,bib:1};
+const UPTXT={haus:'Das Wohnhaus bekommt ein Stockwerk',block:'Der Wohnblock wächst',hoch:'Das Hochhaus wächst',baum:'Die Bäume wachsen',schule:'Die Schule wird größer',laden:'Der Laden wird größer',cafe:'Das Café wird größer',bib:'Die Bibliothek wird größer'};
+/* Plätze: 0–7 vorne, 8–17 hinten */
+const ORDER=[3,15,6,10,0,13,5,8,1,17,7,11,2,16,4,9,12,14];
+const LAND={5:['riesen',10],12:['stadion',14],20:['turm',12],28:['zoo',4]};
+function cityState(n,seed){
+  const p=Array(18).fill(null),d={cars:0,balloons:0,birds:0};let last='';
+  for(let i=0;i<n;i++){
+    if(i<18){const t=SEQ[i];p[ORDER[i]]={t,l:0,c:(i*3+seed)%PAL.length};last='Neu gebaut: '+NAME[t];continue}
+    const j=i-18;
+    if(LAND[j]){const [t,pl]=LAND[j];p[pl]={t,l:0,c:(j+seed)%PAL.length};last='Neu gebaut: '+NAME[t]+'!';continue}
+    if(j%4===3&&d.cars<8){d.cars++;last='Ein neues Auto fährt durch die Stadt';continue}
+    let up=false;
+    for(let k=0;k<18;k++){const q=p[ORDER[(j+k)%18]];if(q&&UP[q.t]!==undefined&&q.l<UP[q.t]){q.l++;last=UPTXT[q.t];up=true;break}}
+    if(!up){if(d.balloons<6){d.balloons++;last='Ein Heißluftballon steigt auf'}else{d.birds++;last='Die Stadt feiert!'}}
+  }
+  return {p,d,last};
+}
+function bld(t,l,c){
+  const C=PAL[c],D='#5a6478',G='#e9f4fb',win=(x,y,w=10,h=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${G}"/>`;
+  let s='';
+  switch(t){
+  case 'haus':{const h=48+l*26;s=`<rect x="-34" y="${-h}" width="68" height="${h}" fill="${C}"/><path d="M-42 ${-h}L0 ${-h-34}L42 ${-h}Z" fill="#e8796a"/><rect x="-8" y="-26" width="16" height="26" fill="${D}"/>`;
+    for(let f=0;f<=l;f++)s+=win(-26,-40-f*26)+win(16,-40-f*26);break}
+  case 'block':{const fl=3+l,h=fl*22+8;s=`<rect x="-36" y="${-h}" width="72" height="${h}" fill="${C}"/><rect x="-40" y="${-h-6}" width="80" height="8" fill="${D}" opacity=".5"/>`;
+    for(let f=0;f<fl;f++)for(let x=-28;x<28;x+=19)s+=win(x,-h+8+f*22);break}
+  case 'hoch':{const fl=6+l*2,h=fl*16+10;s=`<rect x="-26" y="${-h}" width="52" height="${h}" fill="#9cc7ea"/><rect x="-4" y="${-h-18}" width="3" height="18" fill="${D}"/><circle cx="-2.5" cy="${-h-19}" r="3" fill="#ff8a76"/>`;
+    for(let f=0;f<fl;f++)s+=`<rect x="-20" y="${-h+6+f*16}" width="40" height="9" fill="${G}" opacity=".8"/>`;break}
+  case 'baum':{for(let k=0;k<=l;k++){const x=-24+k*24,r=18+k*2;s+=`<rect x="${x-3}" y="-26" width="6" height="26" fill="#9a7458"/><circle cx="${x}" cy="${-34-k*4}" r="${r}" fill="${k%2?'#8fd0a4':'#6fbf8c'}"/>`}break}
+  case 'cafe':{const h=50+l*20;s=`<rect x="-38" y="${-h}" width="76" height="${h}" fill="${C}"/>`;for(let x=-40;x<40;x+=10)s+=`<rect x="${x}" y="-44" width="10" height="12" fill="${(x/10)%2?'#fff':'#ff8a76'}"/>`;
+    s+=`<rect x="-28" y="-28" width="34" height="20" fill="${G}"/><rect x="12" y="-28" width="12" height="28" fill="${D}"/><text x="0" y="${-h+16}" font-size="11" text-anchor="middle" font-family="Nunito" font-weight="800" fill="${D}">CAFÉ</text>`;if(l)s+=win(-24,-h+22,12,12)+win(10,-h+22,12,12);break}
+  case 'laden':{const h=46+l*22;s=`<rect x="-36" y="${-h}" width="72" height="${h}" fill="${C}"/><path d="M-40 -40H40L34 -30H-34Z" fill="#7cc8a0"/><rect x="-28" y="-28" width="40" height="22" fill="${G}"/><rect x="16" y="-28" width="12" height="28" fill="${D}"/>`;if(l)s+=win(-24,-h+10)+win(14,-h+10);break}
+  case 'schule':{const h=62+l*22;s=`<rect x="-46" y="${-h}" width="92" height="${h}" fill="${C}"/><path d="M-50 ${-h}L0 ${-h-26}L50 ${-h}Z" fill="#e8796a"/><circle cx="0" cy="${-h+14}" r="9" fill="#fff"/><path d="M0 ${-h+14}V${-h+8}M0 ${-h+14}H5" stroke="${D}" stroke-width="2"/><rect x="-8" y="-24" width="16" height="24" fill="${D}"/>`;
+    for(let f=0;f<=l;f++)for(const x of[-38,-24,12,26])s+=win(x,-46-f*22);s+=`<rect x="42" y="${-h-40}" width="2" height="40" fill="${D}"/><path d="M44 ${-h-40}h16l-4 6 4 6h-16Z" fill="#ffcf6e"/>`;break}
+  case 'park':{s=`<rect x="-46" y="-6" width="92" height="6" fill="#8fcf9c"/><ellipse cx="0" cy="-8" rx="22" ry="6" fill="#9cc7ea"/><rect x="-3" y="-28" width="6" height="20" fill="#c9d6e3"/><circle cx="0" cy="-30" r="6" fill="#bfe3f7"/><path d="M-6 -30q-8 6 -12 14M6 -30q8 6 12 14" stroke="#9cc7ea" stroke-width="2" fill="none"/><circle cx="-36" cy="-24" r="12" fill="#6fbf8c"/><circle cx="36" cy="-26" r="14" fill="#8fd0a4"/>`;break}
+  case 'kino':{s=`<rect x="-42" y="-64" width="84" height="64" fill="#c9b8f0"/><rect x="-36" y="-56" width="72" height="18" rx="4" fill="${D}"/><text x="0" y="-43" font-size="13" text-anchor="middle" font-family="Nunito" font-weight="800" fill="#ffcf6e">KINO</text>`;for(let x=-34;x<36;x+=9)s+=`<circle cx="${x}" cy="-60" r="2" fill="#ffcf6e"/>`;s+=`<rect x="-14" y="-28" width="28" height="28" fill="${D}"/>`;break}
+  case 'bib':{const h=54+l*20;s=`<rect x="-44" y="${-h}" width="88" height="${h}" fill="#f3ead8"/><path d="M-48 ${-h}L0 ${-h-22}L48 ${-h}Z" fill="${C}"/>`;for(const x of[-34,-14,6,26])s+=`<rect x="${x}" y="${-h+8}" width="8" height="${h-8}" fill="#fff" opacity=".9"/>`;break}
+  case 'feuer':{s=`<rect x="-44" y="-60" width="88" height="60" fill="#f08a7e"/><rect x="-36" y="-40" width="30" height="40" fill="#fff" opacity=".85"/><rect x="6" y="-40" width="30" height="40" fill="#fff" opacity=".85"/><rect x="-10" y="-82" width="20" height="22" fill="#f08a7e"/><circle cx="0" cy="-52" r="5" fill="#ffcf6e"/>`;break}
+  case 'rathaus':{s=`<rect x="-48" y="-70" width="96" height="70" fill="${C}"/><rect x="-16" y="-100" width="32" height="30" fill="${C}"/><circle cx="0" cy="-100" r="16" fill="#ffcf6e"/><rect x="-1" y="-136" width="2" height="20" fill="${D}"/><path d="M1 -136h14l-4 5 4 5h-14Z" fill="#ff8a76"/><circle cx="0" cy="-86" r="7" fill="#fff"/><rect x="-10" y="-30" width="20" height="30" fill="${D}"/>`;for(const x of[-40,-26,16,30])s+=win(x,-58)+win(x,-34);break}
+  case 'riesen':{s=`<path d="M-30 0L0 -70L30 0" stroke="${D}" stroke-width="4" fill="none"/><circle cx="0" cy="-70" r="58" fill="none" stroke="#ff8a76" stroke-width="4"/>`;for(let k=0;k<8;k++){const a=k*Math.PI/4,x=58*Math.cos(a),y=-70+58*Math.sin(a);s+=`<line x1="0" y1="-70" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ff8a76" stroke-width="1.5"/><rect x="${(x-7).toFixed(1)}" y="${(y-2).toFixed(1)}" width="14" height="12" rx="3" fill="${PAL[k]}"/>`}s+=`<circle cx="0" cy="-70" r="6" fill="${D}"/>`;break}
+  case 'stadion':{s=`<ellipse cx="0" cy="-26" rx="70" ry="26" fill="#d9e2ec"/><ellipse cx="0" cy="-30" rx="58" ry="17" fill="#7cc8a0"/><path d="M-70 -26V-6Q0 18 70 -6V-26" fill="#c9d6e3"/>`;for(const x of[-60,60])s+=`<rect x="${x-2}" y="-80" width="4" height="54" fill="${D}"/><rect x="${x-8}" y="-86" width="16" height="8" rx="2" fill="#ffcf6e"/>`;break}
+  case 'turm':{s=`<path d="M-10 0L-4 -150H4L10 0Z" fill="#d9e2ec"/><circle cx="0" cy="-130" r="16" fill="#9cc7ea"/><rect x="-1.5" y="-190" width="3" height="44" fill="${D}"/><circle cx="0" cy="-190" r="3" fill="#ff8a76"/>`;break}
+  case 'zoo':{s=`<rect x="-36" y="-44" width="72" height="44" fill="#f7c6dc"/><path d="M-40 -44H40L34 -54H-34Z" fill="#ff8a76"/><circle cx="0" cy="-70" r="14" fill="#ffd79a"/><path d="M-10 -64L0 -40L10 -64Z" fill="#e0b27a"/><circle cx="-6" cy="-78" r="8" fill="#b9dcf4"/><circle cx="6" cy="-80" r="8" fill="#f6b3a3"/>`;break}
+  }
+  return s;
+}
+function citySVG(pts,seed){
+  const n=Math.floor(pts/3),{p,d}=cityState(n,seed);
+  let s=`<svg class="city" viewBox="0 0 1000 420" role="img" aria-label="Deine Stadt mit ${p.filter(Boolean).length} Gebäuden"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f7"/><stop offset="1" stop-color="#eaf6fc"/></linearGradient></defs>
+  <rect width="1000" height="420" fill="url(#sk)"/><circle cx="880" cy="78" r="42" fill="#ffd98a"/><circle cx="880" cy="78" r="60" fill="#ffd98a" opacity=".25"/>
+  <circle cx="160" cy="70" r="26" fill="#fff" opacity=".8"/><circle cx="190" cy="62" r="32" fill="#fff" opacity=".8"/><circle cx="224" cy="74" r="22" fill="#fff" opacity=".8"/>
+  <circle cx="560" cy="52" r="18" fill="#fff" opacity=".7"/><circle cx="584" cy="46" r="24" fill="#fff" opacity=".7"/>
+  <ellipse cx="250" cy="330" rx="330" ry="70" fill="#cdeccf"/><ellipse cx="780" cy="336" rx="360" ry="76" fill="#bfe6c6"/>`;
+  for(let k=0;k<d.balloons;k++){const x=90+k*150,y=60+(k%3)*30;s+=`<ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${PAL[(k+2)%8]}"/><rect x="${x-5}" y="${y+22}" width="10" height="8" fill="#9a7458"/>`}
+  for(let k=0;k<Math.min(d.birds,6);k++)s+=`<path d="M${300+k*60} ${110+(k%2)*20}q6 -6 12 0q6 -6 12 0" stroke="#5a6478" stroke-width="2" fill="none"/>`;
+  for(let i=8;i<18;i++){const q=p[i];if(q)s+=`<g transform="translate(${70+(i-8)*96} 318) scale(.72)">${bld(q.t,q.l,q.c)}</g>`}
+  s+=`<rect y="318" width="1000" height="102" fill="#a8d8ae"/><rect y="384" width="1000" height="26" fill="#d6dce5"/>`;
+  for(let x=10;x<1000;x+=60)s+=`<rect x="${x}" y="395" width="30" height="4" fill="#fff"/>`;
+  for(let i=0;i<8;i++){const q=p[i];if(q)s+=`<g transform="translate(${70+i*123} 382)">${bld(q.t,q.l,q.c)}</g>`}
+  for(let k=0;k<d.cars;k++){const x=40+k*120;s+=`<g transform="translate(${x} 402)"><rect x="0" y="-14" width="44" height="14" rx="5" fill="${PAL[(k+4)%8]}"/><rect x="8" y="-24" width="24" height="12" rx="4" fill="${PAL[(k+4)%8]}"/><circle cx="10" cy="0" r="5" fill="#5a6478"/><circle cx="34" cy="0" r="5" fill="#5a6478"/></g>`}
+  if(!n)s+=`<text x="500" y="250" text-anchor="middle" font-family="Nunito" font-size="26" font-weight="800" fill="#5a6478">Hier entsteht deine Stadt. Löse Aufgaben, um zu bauen!</text>`;
+  return s+'</svg>';
+}
+const buildings=()=>cityState(Math.floor(st.pts/3),st.seed).p.filter(Boolean).length;
+
+/* ---------- Aufgaben ---------- */
+function newTask(key,lvl){
+  const ar=AREAS[key],T={key,lvl,step:0,ans:{},tries:0,helped:false};
+  if(ar.k==='DA'||ar.k==='DF')return detTask(T,ar.k);
+  let f=ar.f;
+  if(!f)f=Math.random()<.22?0:rint(1,3);
+  const [A,B]=pair(lvl);Object.assign(T,{kind:ar.k,f,A,B,mixed:!ar.f});
+  if(ar.k==='A'){
+    if(f===0){const C=M(B.c+pick([1,2,3]),B.v),pat=R(3);
+      T.q=pat===0?`(${fm(A)} + ${fm(B)})(${fm(A)} + ${fm(C)})`:pat===1?`(${fm(A)} − ${fm(B)})(${fm(A)} − ${fm(C)})`:`(${fm(A)} + ${fm(B)})(${fm(scale(A,2))} − ${fm(B)})`;
+    }else T.q=prodHTML(f,A,B,f===3&&Math.random()<.4);
+    T.steps=(T.mixed?['rec']:[]).concat(['ab','teile','erg']);
+  }else{
+    let terms;
+    if(f===0){if(Math.random()<.6){const m=mul(A,B);terms=[sq(A),M(2*m.c+pick([2,4]),m.v),sq(B)]}else terms=[sq(A),sq(B)];T.nb=true}
+    else terms=expand(f,A,B);
+    if(lvl===3&&terms.length===3&&Math.random()<.35)terms=[terms[2],terms[1],terms[0]];
+    T.terms=terms;T.q=poly(terms);
+    T.steps=['assign','root'].concat(terms.length===3?['check']:[],T.mixed?['form']:[],['write']);
+  }
+  return T;
+}
+const NAMES=['Lena','Tim','Mia','Ben','Emma','Paul','Lea','Jonas'];
+function detTask(T,k){
+  T.kind=k;T.steps=['det'];const [A,B]=pair(2);const nm=pick(NAMES);
+  const a2=sq(A),b2=sq(B),ab=mul(A,B);let wrong,right,e;
+  const E={E1:'Das mittlere Glied 2ab fehlt.',E2:'Die Zahl vor der Variablen wurde nicht quadriert.',E3:'Beim mittleren Glied fehlt der Faktor 2.',E4:'Das Rechenzeichen vor b² ist falsch.',E5:'Bei der 3. binomischen Formel muss ein Minus stehen.',
+    G1:'In die Klammer wurde b² statt b geschrieben.',G2:'Das Rechenzeichen in der Klammer ist falsch.',G3:'In die Klammer wurde a² statt a geschrieben.',G4:'a² − b² ist (a + b)(a − b) und kein Quadrat.',G5:'Es fehlt das Glied 2ab. Das ist keine binomische Formel.'};
+  if(k==='DA'){
+    e=pick(A.c!==1&&hasV(A)?['E1','E2','E3','E4','E5']:['E1','E3','E4','E5']);
+    const f=e==='E4'?2:e==='E5'?3:pick([1,2]);const s=f===1?' + ':' − ';
+    right=`${prodHTML(f,A,B)} = ${poly(expand(f,A,B))}`;
+    const L=prodHTML(f,A,B);
+    wrong=e==='E1'?`${L} = ${fm(a2)} + ${fm(b2)}`:e==='E2'?`${L} = ${fm(M(A.c,a2.v))}${s}${fm(scale(ab,2))} + ${fm(b2)}`:e==='E3'?`${L} = ${fm(a2)}${s}${fm(ab)} + ${fm(b2)}`:e==='E4'?`${L} = ${fm(a2)} − ${fm(scale(ab,2))} − ${fm(b2)}`:`${L} = ${fm(a2)} + ${fm(b2)}`;
+    if(e==='E1'&&f===2){right=`${prodHTML(2,A,B)} = ${poly(expand(2,A,B))}`;wrong=`${prodHTML(2,A,B)} = ${fm(a2)} − ${fm(b2)}`}
+  }else{
+    e=pick(A.c!==1&&hasV(A)?['G1','G2','G3','G4','G5']:['G1','G2','G4','G5']);
+    if(e==='G1'){wrong=`${poly(expand(1,A,B))} = (${fm(A)} + ${fm(b2)})<sup>2</sup>`;right=`${poly(expand(1,A,B))} = ${prodHTML(1,A,B)}`}
+    if(e==='G2'){wrong=`${poly(expand(2,A,B))} = ${prodHTML(1,A,B)}`;right=`${poly(expand(2,A,B))} = ${prodHTML(2,A,B)}`}
+    if(e==='G3'){wrong=`${poly(expand(1,A,B))} = (${fm(M(a2.c,A.v))} + ${fm(B)})<sup>2</sup>`;right=`${poly(expand(1,A,B))} = ${prodHTML(1,A,B)}`}
+    if(e==='G4'){wrong=`${poly(expand(3,A,B))} = ${prodHTML(2,A,B)}`;right=`${poly(expand(3,A,B))} = ${prodHTML(3,A,B)}`}
+    if(e==='G5'){wrong=`${fm(a2)} + ${fm(b2)} = ${prodHTML(1,A,B)}`;right=`${fm(a2)} + ${fm(b2)} lässt sich nicht mit einer binomischen Formel schreiben. Richtig ist z. B. ${prodHTML(1,A,B)} = ${poly(expand(1,A,B))}`}
+  }
+  const pool=Object.keys(E).filter(x=>x[0]===e[0]&&x!==e);
+  const opts=[e];while(opts.length<3){const o=pick(pool);if(!opts.includes(o))opts.push(o)}
+  Object.assign(T,{nm,wrong,right,e,opts:opts.sort(()=>Math.random()-.5),E});
+  return T;
+}
+
+/* ---------- Schritte ---------- */
+const val=id=>document.getElementById(id)?.value;
+const mark=(id,ok)=>{const e=document.getElementById(id);if(e){e.classList.toggle('ok',ok);e.classList.toggle('bad',!ok)}};
+const inp=(id,v)=>`<input class="mi" id="${id}" autocomplete="off" spellcheck="false" aria-label="${id}" value="${v??''}">`;
+const fNames=['keine binomische Formel','1. binomische Formel','2. binomische Formel','3. binomische Formel'];
+const SG=s=>s==='-'?'−':s==='+'?'+':'?';
+const t=(id,v)=>{const e=document.getElementById(id);if(e){e.dataset.v=v;e.textContent=v==='-'?'−':'+'}};
+const comp=m=>hasV(m)?Math.abs(m.c-1)>1e-9:!Number.isInteger(m.c);
+const sgv=id=>document.getElementById(id)?.dataset.v||'';
+const sgB=id=>`<button class="sgf" id="${id}" data-a="tg:${id}" data-v="" aria-label="Rechenzeichen">?</button>`;
+function samePoly(a,b){const g=l=>{const o={};l.forEach(t=>{const k=vkey(t);o[k]=(o[k]||0)+t.c});return o};const x=g(a),y=g(b);
+  return [...new Set([...Object.keys(x),...Object.keys(y)])].every(k=>Math.abs((x[k]||0)-(y[k]||0))<1e-9)}
+function chkT(id,want,base,two,T,M_){const raw=val(id),s=parse(raw),ok=eq(s,want);mark(id,ok);if(ok||M_.msg)return ok;
+  const A=T.A,B=T.B;
+  if(!raw){M_.msg='Fülle alle Felder aus.';return ok}
+  if(!s){M_.msg='Das kann ich nicht lesen. Hochzahl mit der ²-Taste oder als x2 eingeben.';return ok}
+  if(s.c<0){M_.msg='Schreibe das Rechenzeichen in das runde Feld, nicht in das Feld mit dem Term.';return ok}
+  if(two){M_.msg=eq(s,mul(A,B))?'Die 2 nicht vergessen: 2 · a · b.':'Rechne 2 · a · b: erst die Zahlen multiplizieren, dann die Variablen dazuschreiben.';return ok}
+  if(hasV(base)&&base.c!==1&&eq(s,M(base.c,want.v)))M_.msg=`Auch die Zahl wird quadriert: ${pw(base)} = ${fm(base)} · ${fm(base)}.`;
+  else if(eq(s,scale(base,2))||eq(s,M(2*base.c,want.v)))M_.msg='Quadrieren heißt mal sich selbst, nicht mal 2.';
+  else if(hasV(base)&&eq(s,M(want.c,base.v)))M_.msg='Auch die Variable wird quadriert: x · x = x².';
+  else M_.msg='Prüfe die markierten Felder: a² = a · a, 2ab = 2 · a · b, b² = b · b.';
+  return ok}
+const STEPS={
+ rec:{title:'Welche Formel passt?',
+  html:(T,d)=>d?W(fNames[T.ans.rec]):`<div class="row">${[1,2,3,0].map(i=>`<button class="ch" data-a="pick:${i}">${fNames[i]}</button>`).join('')}</div>`,
+  check:(T,v)=>{const ok=+v===T.f;T.ans.rec=+v;
+    return ok?{ok,fin:T.f===0,msg:T.f===0?'Richtig! Die Klammern sind verschieden. Hier musst du normal ausmultiplizieren.':'Richtig!'}:{ok,msg:'Schau auf die Klammern: gleiche Teile? Welche Rechenzeichen stehen darin?'}},
+  hint:'Gleiche Klammern mit + → 1. Formel. Gleiche Klammern mit − → 2. Formel. Einmal + und einmal − mit gleichen Teilen → 3. Formel. Verschiedene Teile → keine binomische Formel.',
+  solve:T=>T.f},
+ ab:{title:'Bestimme a und b',
+  html:(T,d)=>d?W(`a = ${fm(T.A)}, &nbsp; b = ${fm(T.B)}`):`<div class="ln">${W(['','(a + b)<sup>2</sup>','(a − b)<sup>2</sup>','(a + b)(a − b)'][T.f])}</div><div class="ln">${W('a =')} ${inp('ia')} &nbsp; ${W('b =')} ${inp('ib')}</div>`,
+  check:T=>{const a=parse(val('ia')),b=parse(val('ib'));const oa=eq(a,T.A),ob=eq(b,T.B);mark('ia',oa);mark('ib',ob);
+    if(oa&&ob){T.ans.a=T.A;T.ans.b=T.B;return{ok:true,msg:'Richtig!'}}
+    if(!val('ia')||!val('ib'))return{ok:false,msg:'Fülle beide Felder aus.'};
+    if(!a||!b)return{ok:false,msg:'Das kann ich nicht lesen. Schreibe z. B. 3x oder 5 (Komma als 0,5).'};
+    if(eq(a,T.B)&&eq(b,T.A))return{ok:false,msg:'Vertauscht: a ist der erste Teil in der Klammer, b der zweite.'};
+    if(b&&b.c<0)return{ok:false,msg:'Schreibe b ohne Rechenzeichen. Das Minus steckt schon in der Formel.'};
+    return{ok:false,msg:'a ist der erste Teil in der Klammer, b der zweite – ohne Rechenzeichen.'}},
+  hint:'Bei (3x + 5)² ist a = 3x und b = 5. Das Rechenzeichen gehört nicht zu b.',
+  solve:T=>{document.getElementById('ia').value=fm0(T.A);document.getElementById('ib').value=fm0(T.B)}},
+ teile:{title:'Bestimme a², 2ab und b²',
+  html:(T,d)=>{const A=T.A,B=T.B,r=[];
+    const sub=(id,m)=>d?fm(m):inp(id);
+    r.push(`${W('a<sup>2</sup> =')} ${comp(A)?(d?W(pw(A)+' ='):W('(')+sub('ta',A)+W(')<sup>2</sup> ='))+' ':''}${d?W(fm(sq(A))):inp('p1')}`);
+    if(T.f!==3)r.push(`${W('2ab = 2 ·')} ${d?W(fm(A)):inp('x1')} ${W('·')} ${d?W(fm(B)):inp('x2')} ${W('=')} ${d?W(fm(scale(mul(A,B),2))):inp('p2')}`);
+    r.push(`${W('b<sup>2</sup> =')} ${comp(B)?(d?W(pw(B)+' ='):W('(')+sub('tb',B)+W(')<sup>2</sup> ='))+' ':''}${d?W(fm(sq(B))):inp('p3')}`);
+    return r.map(x=>`<div class="ln">${x}</div>`).join('')+(d?'':KEYS_HTML)},
+  check:T=>{const A=T.A,B=T.B,M_={msg:''},res=[];
+    const subOK=(id,want,nm)=>{const s=parse(val(id)),ok=eq(s,want);mark(id,ok);if(!ok&&!M_.msg)M_.msg=`Setze zuerst ${nm} ein. ${nm} = ${fm0(want)}`;return ok};
+    if(comp(A))res.push(subOK('ta',A,'a'));
+    res.push(chkT('p1',sq(A),A,false,T,M_));
+    if(T.f!==3){res.push(subOK('x1',A,'a'));res.push(subOK('x2',B,'b'));res.push(chkT('p2',scale(mul(A,B),2),null,true,T,M_))}
+    if(comp(B))res.push(subOK('tb',B,'b'));
+    res.push(chkT('p3',sq(B),B,false,T,M_));
+    return res.every(Boolean)?{ok:true,msg:'Richtig! Jetzt setze das Ergebnis zusammen.'}:{ok:false,msg:M_.msg}},
+  hint:'a² = a · a, z. B. (3x)² = 3x · 3x = 3 · 3 · x · x = 9x². Bei 2ab: erst a und b einsetzen, dann die Zahlen multiplizieren und die Variablen dahinterschreiben.',
+  solve:T=>{const s=(id,m)=>{const e=document.getElementById(id);if(e)e.value=fm0(m)};s('ta',T.A);s('tb',T.B);s('x1',T.A);s('x2',T.B);s('p1',sq(T.A));s('p2',scale(mul(T.A,T.B),2));s('p3',sq(T.B))}},
+ erg:{title:'Schreibe das Ergebnis',
+  html:(T,d)=>{const A=T.A,B=T.B,pre=T.pre||{};
+    if(d)return `<div class="ln">${W(T.q+' = '+poly(expand(T.f,A,B)))}</div>`;
+    const fw=(id,lab,sg)=>`<span class="fw">${sg?sgB(id):inp(id)}<span class="lab">${lab}</span></span>`;
+    return `<div class="ln">${W(T.q+' =')} ${fw('e1','a<sup>2</sup>')}${fw('s1','',1)}${T.f===3?fw('e3','b<sup>2</sup>'):fw('e2','2ab')+fw('s2','',1)+fw('e3','b<sup>2</sup>')}</div>`+KEYS_HTML},
+  check:T=>{const A=T.A,B=T.B,M_={msg:''},res=[];
+    res.push(chkT('e1',sq(A),A,false,T,M_));
+    if(T.f!==3)res.push(chkT('e2',scale(mul(A,B),2),null,true,T,M_));
+    res.push(chkT('e3',sq(B),B,false,T,M_));
+    const want=T.f===1?['+','+']:T.f===2?['-','+']:['-'],ids=T.f===3?['s1']:['s1','s2'];
+    ids.forEach((id,i)=>{const g=sgv(id),ok=g===want[i];mark(id,ok);res.push(ok);
+      if(!ok&&!M_.msg)M_.msg=!g?'Tippe auf die runden Felder: einmal für +, zweimal für −.':T.f===1?'Bei (a + b)² sind alle Rechenzeichen plus.':T.f===2?(i===1?'b² ist immer positiv, denn (−b) · (−b) = +b².':'Bei (a − b)² ist das mittlere Glied negativ.'):'Bei (a + b)(a − b) heißt es immer: a² − b².'});
+    return res.every(Boolean)?{ok:true,fin:true,msg:'Super!'}:{ok:false,msg:M_.msg}},
+  hint:'Unter den Feldern steht jetzt, was hineingehört. (a + b)² = a² + 2ab + b² · (a − b)² = a² − 2ab + b² · (a + b)(a − b) = a² − b²',
+  solve:T=>{const s=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};s('e1',fm0(sq(T.A)));s('e2',fm0(scale(mul(T.A,T.B),2)));s('e3',fm0(sq(T.B)));t('s1',T.f===1?'+':'-');t('s2','+')}},
+ assign:{title:'Ordne zu: Welches Glied ist was?',
+  html:(T,d)=>{const rl=T.terms.length===3?[['a2','a<sup>2</sup>'],['m','2ab'],['b2','b<sup>2</sup>']]:[['a2','a<sup>2</sup>'],['b2','b<sup>2</sup>']];T.ans.as=T.ans.as||{};
+    return rl.map(([r,l])=>`<div class="ln">${W(l+' =')} ${d?W(fm(T.terms[T.ans.as[r]])):T.terms.map((t,i)=>`<button class="ch ${T.ans.as[r]===i?'sel':''}" data-a="as:${r}:${i}">${W(fm(t))}</button>`).join(' ')}</div>`).join('')},
+  check:T=>{const a=T.ans.as,n=T.terms.length,ts=T.terms;
+    if(Object.keys(a).length<n||new Set(Object.values(a)).size<n)return{ok:false,msg:'Wähle für jede Zeile ein anderes Glied.'};
+    const sqOK=i=>ts[i].c>0&&(i===0||i===n-1);
+    if(n===3){if(a.m!==1)return{ok:false,msg:'2ab ist das mittlere Glied.'};if(!sqOK(a.a2)||!sqOK(a.b2))return{ok:false,msg:'a² und b² sind die Quadrate außen.'}}
+    else{if(ts[a.a2].c<0)return{ok:false,msg:'Bei a² − b² steht das Minus vor b². a² ist das positive Glied.'}}
+    return{ok:true,msg:'Richtig zugeordnet!'}},
+  hint:'a² und b² sind Quadrate, z. B. 9x² = (3x)² oder 16 = 4². Das Glied, in dem beide Teile vorkommen, ist 2ab.',
+  solve:T=>{const n=T.terms.length;T.ans.as=n===3?{a2:0,m:1,b2:2}:(T.terms[0].c>0?{a2:0,b2:1}:{a2:1,b2:0})}},
+ root:{title:'Finde a und b',
+  html:(T,d)=>{const as=T.ans.as,ta=absM(T.terms[as.a2]),tb=absM(T.terms[as.b2]);
+    return `<div class="ln">${W(`a<sup>2</sup> = ${fm(ta)}, also a =`)} ${d?W(fm(T.ans.a)):inp('ra')}</div><div class="ln">${W(`b<sup>2</sup> = ${fm(tb)}, also b =`)} ${d?W(fm(T.ans.b)):inp('rb')}</div>`+(d?'':KEYS_HTML)},
+  check:T=>{const as=T.ans.as,ta=absM(T.terms[as.a2]),tb=absM(T.terms[as.b2]);const a=parse(val('ra')),b=parse(val('rb'));
+    const oa=!!a&&a.c>0&&eq(sq(a),ta),ob=!!b&&b.c>0&&eq(sq(b),tb);mark('ra',oa);mark('rb',ob);
+    if(oa&&ob){T.ans.a=a;T.ans.b=b;return{ok:true,msg:'Richtig!'}}
+    const w=oa?b:a,t=oa?tb:ta;
+    if(!w)return{ok:false,msg:'Das kann ich nicht lesen. Schreibe z. B. 2x oder 4.'};
+    if(eq(w,t))return{ok:false,msg:`Das ist schon das Quadrat. Gesucht ist der Term, der mal sich selbst ${fm(t)} ergibt.`};
+    if(w.c<0)return{ok:false,msg:'Nimm den positiven Term.'};
+    return{ok:false,msg:`Prüfe: ${fm(w)} · ${fm(w)} = ${fm(sq(w))}. Das ist nicht ${fm(t)}.`}},
+  hint:'Welcher Term mal sich selbst ergibt das Quadrat? 4x² = 2x · 2x, also a = 2x.',
+  solve:T=>{const as=T.ans.as,r=m=>M(Math.sqrt(Math.abs(m.c)),Object.fromEntries(Object.entries(m.v).map(([k,e])=>[k,e/2])));document.getElementById('ra').value=fm0(r(T.terms[as.a2]));document.getElementById('rb').value=fm0(r(T.terms[as.b2]))}},
+ check:{title:'Prüfe das mittlere Glied',
+  html:(T,d)=>{const a=T.ans.a,b=T.ans.b;
+    return `<div class="ln">${W(`2ab = 2 · ${fm(a)} · ${fm(b)} =`)} ${d?W(fm(scale(mul(a,b),2))):inp('c2')}</div><div class="ln">Passt das zum mittleren Glied ${W(fm(T.terms[1]))} (ohne Rechenzeichen)?</div>`+(d?W(T.ans.fit?'Ja, es passt.':'Nein, es passt nicht.'):`<div class="row"><button class="ch" data-a="fit:1">Ja, passt</button><button class="ch" data-a="fit:0">Nein, passt nicht</button></div>`)},
+  check:(T,v)=>{const a=T.ans.a,b=T.ans.b,want=scale(mul(a,b),2),s=parse(val('c2'));const o=eq(s,want);mark('c2',o);
+    if(!o)return{ok:false,msg:s&&eq(s,mul(a,b))?'Die 2 nicht vergessen: 2 · a · b.':'Rechne 2 · a · b aus.'};
+    if(v===undefined)return{ok:false,msg:'Entscheide: Passt es oder nicht?'};
+    const fit=eq(absM(T.terms[1]),want);T.ans.fit=+v===1;
+    if(T.ans.fit===fit)return fit?{ok:true,msg:'Richtig, es passt!'}:{ok:true,fin:true,msg:`Richtig! ${fm(want)} ist nicht ${fm(absM(T.terms[1]))}. Das ist keine binomische Formel.`};
+    return{ok:false,msg:fit?'Vergleiche noch einmal – ohne Rechenzeichen sind beide gleich.':`Vergleiche: 2ab = ${fm(want)}, aber das mittlere Glied ist ${fm(absM(T.terms[1]))}.`}},
+  hint:'Berechne 2 · a · b und vergleiche mit dem mittleren Glied. Das Rechenzeichen zählt hier nicht.',
+  solve:T=>{document.getElementById('c2').value=fm0(scale(mul(T.ans.a,T.ans.b),2))}},
+ form:{title:'Welche Formel passt?',
+  html:(T,d)=>{const F=['keine binomische Formel','(a + b)<sup>2</sup>','(a − b)<sup>2</sup>','(a + b)(a − b)'];
+    return d?W(F[T.ans.wf]):`<div class="row">${[1,2,3].map(i=>`<button class="ch" data-a="pick:${i}">${W(F[i])}</button>`).join('')}<button class="ch" data-a="pick:0">keine binomische Formel</button></div>`},
+  check:(T,v)=>{const w=+v;T.ans.wf=w;const ok=w===(T.nb?0:T.f);
+    return ok?{ok,fin:w===0,msg:w===0?'Richtig! Zwei Quadrate mit + dazwischen lassen sich nicht mit einer binomischen Formel schreiben.':'Richtig!'}:{ok,msg:T.nb?'Zwei Quadrate mit + dazwischen: Das lässt sich nicht mit einer binomischen Formel schreiben.':T.terms.length===2?'Zwei Glieder mit Minus: a² − b² = (a + b)(a − b).':'Schau auf das Rechenzeichen beim mittleren Glied.'}},
+  hint:'+2ab → (a + b)² · −2ab → (a − b)² · a² − b² → (a + b)(a − b) · a² + b² → keine binomische Formel',
+  solve:T=>T.nb?0:T.f},
+ write:{title:'Schreibe als Produkt',
+  html:(T,d)=>{if(d)return W(T.q+' = '+T.ans.prod);
+    const f=T.f,fw=(id,lab,sg)=>`<span class="fw">${sg?sgB(id):inp(id)}<span class="lab">${lab}</span></span>`;
+    const br=k=>W('(')+fw('w'+k+'a','a')+fw('w'+k+'s','',1)+fw('w'+k+'b','b')+W(')');
+    return `<div class="ln">${W(T.q+' =')} ${br(1)}${f===3?br(2):W('<sup>2</sup>')}</div>`+KEYS_HTML},
+  check:T=>{const f=T.f,ids=f===3?[1,2]:[1];const L=[];
+    for(const k of ids){const p=parse(val('w'+k+'a')),q=parse(val('w'+k+'b')),g=sgv('w'+k+'s');
+      if(!p||!q)return{ok:false,msg:'Fülle alle Felder in der Klammer aus.'};
+      if(!g){mark('w'+k+'s',false);return{ok:false,msg:'Tippe auf das runde Feld: einmal für +, zweimal für −.'}}
+      L.push([p,g==='-'?scale(q,-1):q])}
+    if(f!==3)L.push(L[0]);
+    const prod=[];for(const x of L[0])for(const y of L[1])prod.push(mul(x,y));
+    const ok=samePoly(prod,T.terms);
+    ids.forEach(k=>['a','s','b'].forEach(c=>mark('w'+k+c,ok)));
+    if(ok){T.ans.prod=L.length&&f===3?`(${fm(L[0][0])} ${L[0][1].c<0?'−':'+'} ${fm(absM(L[0][1]))})(${fm(L[1][0])} ${L[1][1].c<0?'−':'+'} ${fm(absM(L[1][1]))})`:`(${fm(L[0][0])} ${L[0][1].c<0?'−':'+'} ${fm(absM(L[0][1]))})<sup>2</sup>`;return{ok:true,fin:true,msg:'Super!'}}
+    const p=parse(val('w1a'));
+    if(p&&(eq(p,absM(T.terms[0]))||eq(p,absM(T.terms[T.terms.length-1]))))return{ok:false,msg:'In die Klammer gehört a, nicht a².'};
+    return{ok:false,msg:f===3?'Eine Klammer mit +, eine mit −. Rechne zur Kontrolle aus.':'Rechne zur Kontrolle aus: Ergibt dein Produkt wieder den Term? Achte auf das Rechenzeichen.'}},
+  hint:'Setze a und b in die Klammer ein. Das Rechenzeichen in der Klammer ist das vom mittleren Glied.',
+  solve:T=>{const a=fm0(T.ans.a),b=fm0(T.ans.b),s=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};s('w1a',a);s('w1b',b);t('w1s',T.f===2?'-':'+');s('w2a',a);s('w2b',b);t('w2s','-')}},
+ det:{title:'Was ist der Fehler?',
+  html:(T,d)=>`<div class="ln">${T.nm} rechnet: ${W(T.wrong)}</div>`+(d?`<div class="ln">${T.E[T.e]}</div>`:`<div class="row" style="flex-direction:column">${T.opts.map(o=>`<button class="ch" style="text-align:left;font-size:18px" data-a="pick:${o}">${T.E[o]}</button>`).join('')}</div>`),
+  check:(T,v)=>v===T.e?{ok:true,fin:true,msg:'Richtig erkannt!'}:{ok:false,msg:'Das stimmt hier nicht. Rechne selbst nach und vergleiche.'},
+  hint:'Rechne die Aufgabe selbst mit der binomischen Formel und vergleiche Glied für Glied.',
+  solve:T=>T.e}
+};
+const fm0=m=>fm(m).replace(/<sup>(\d+)<\/sup>/g,(_,d)=>d==='2'?'²':d==='3'?'³':'^'+d).replace(/<[^>]+>/g,'');
+const KEYS_HTML=`<div class="keys" aria-label="Sonderzeichen"><button data-a="key:²">²</button><button data-a="key:x">x</button><button data-a="key:y">y</button><button data-a="key:,">,</button></div>`;
+
+/* ---------- Ansichten ---------- */
+let view='home',area='A',T=null,tf={k:'A',l:1,t:null},lastIn=null,streak={};
+const app=document.getElementById('app');
+const prog=()=>{const r=st.pts%3;return `<span class="prog" title="Bausteine bis zum nächsten Bau">${[0,1,2].map(i=>`<i class="${i<r?'f':''}"></i>`).join('')}</span>`};
+function home(){
+  app.innerHTML=`<div class="top"><h1 class="logo">Binomi<span>-City</span></h1><div class="stats"><span class="pill">Bausteine: ${st.pts}</span><span class="pill">Gebäude: ${buildings()}</span><span class="pill">Nächster Bau ${prog()}</span></div></div>
+  <div class="cityBox">${citySVG(st.pts,st.seed)}</div>
+  <div class="big"><button class="bigb" data-a="menu:A"><b>Binomische Formeln anwenden</b><span class="m">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span><span class="small">Klammern auflösen in Zwischenschritten</span></button>
+  <button class="bigb" data-a="menu:F"><b>Faktorisieren</b><span class="m">a<sup>2</sup> + 2ab + b<sup>2</sup> = (a + b)<sup>2</sup></span><span class="small">Binomische Formeln rückwärts</span></button></div>
+  <div class="code"><div><div class="small">Dein Code – schreib ihn dir auf!</div><div class="cur">${encode(st)}</div></div><button class="sec" data-a="copy">Code kopieren</button>
+  <span style="flex:1"></span><input id="codeIn" placeholder="Code eingeben" aria-label="Code eingeben"><button class="pri" data-a="loadCode">Weiterbauen</button><button class="sec" data-a="tafel">Tafel-Modus</button></div>
+  <div class="fb" id="hfb"></div><p class="small">Für jede richtige Aufgabe gibt es Bausteine: ★ = 1, ★★ = 2, ★★★ = 3, Fehlerdetektiv = 2. Alle 3 Bausteine wird gebaut.</p>`;
+}
+function menu(){
+  const ks=KEYS.filter(k=>AREAS[k].k.includes(area));
+  app.innerHTML=`<div class="top"><button class="sec" data-a="home">← Stadt</button><span class="pill">Bausteine: ${st.pts} &nbsp;${prog()}</span></div>
+  <h2>${area==='A'?'Binomische Formeln anwenden':'Faktorisieren'}</h2><p class="small">Wähle einen Bereich und einen Schwierigkeitsgrad.</p>
+  <div class="cards">${ks.map(k=>{const a=AREAS[k],d=a.k[0]==='D';return `<div class="card ${d?'det':''}"><div class="t">${a.t}</div><div class="${d?'small':'m'}">${a.s}</div><div class="small">✓ ${st.cnt[k]||0} gelöst</div>
+  <div class="stars">${d?`<button data-a="go:${k}:2">Los geht's</button>`:[1,2,3].map(l=>`<button data-a="go:${k}:${l}" aria-label="${l} Sterne">${'★'.repeat(l)}</button>`).join('')}</div></div>`}).join('')}</div>`;
+}
+function task(){
+  const a=AREAS[T.key];
+  let h=`<div class="top"><button class="sec" data-a="menu:${a.k.includes('F')?'F':'A'}">← Auswahl</button><span class="pill">${a.t} · ${'★'.repeat(T.lvl)}</span><span class="pill">Bausteine: ${st.pts} &nbsp;${prog()}</span></div>
+  <div class="cityBox">${citySVG(st.pts,st.seed).replace('class="city"','class="city mini" preserveAspectRatio="xMidYMax slice"')}</div>
+  <div class="task">${T.kind[0]==='D'?'':`<div class="q">${W(T.q)}</div>`}`;
+  T.steps.forEach((s,i)=>{if(i>T.step)return;const S=STEPS[s],d=i<T.step||T.fin;
+    h+=`<div class="st ${d?'done':''}"><div class="sh">${T.steps.length>1?`Schritt ${i+1}: `:''}${S.title}</div>${S.html(T,d)}${d?'':`<div class="fb" id="fb"></div><div class="row">${['rec','det','check','form'].includes(s)?'':`<button class="pri" data-a="check">Prüfen</button>`}<button class="sec" data-a="hint">Tipp</button><button class="sec" data-a="show" ${T.tries>=2?'':'hidden'}>Lösung zeigen</button></div>`}</div>`});
+  if(T.fin){const p=T.helped?0:(T.kind[0]==='D'?2:T.lvl);
+    h+=`<div class="res">${T.kind[0]==='D'?'Richtig: '+W(T.right):T.f===0||T.ans.fit===false?W(T.q)+' – keine binomische Formel':T.kind==='A'?W(T.q+' = '+poly(expand(T.f,T.A,T.B))):W(T.q+' = '+prodHTML(T.f,T.ans.a,T.ans.b))}
+    <div class="small" style="margin-top:6px">${p?`+${p} Baustein${p>1?'e':''}`:'Mit Lösung – diesmal ohne Bausteine'}</div></div><div class="row" style="justify-content:center"><button class="pri" data-a="next">Nächste Aufgabe →</button></div>`;
+    const kk=T.key;if(T.streak>=5&&T.lvl<3&&T.kind[0]!=='D')h+=`<div class="up">Stark – ${T.streak} richtig hintereinander! Probiere jetzt ${'★'.repeat(T.lvl+1)}. Dafür gibt es ${T.lvl+1} Bausteine pro Aufgabe. <button class="pri" data-a="go:${kk}:${T.lvl+1}">Zu ${'★'.repeat(T.lvl+1)}</button></div>`;
+    else if(T.streak>=5&&T.lvl===3&&!AREAS[kk].k.startsWith('D')&&AREAS[kk].f)h+=`<div class="up">Super – ${T.streak} richtig hintereinander! Probiere jetzt „Gemischt üben“. <button class="pri" data-a="go:${kk[0]}M:3">Gemischt üben</button></div>`}
+  app.innerHTML=h+'</div>';
+  const f=app.querySelector('.st:not(.done) .mi');if(f)f.focus({preventScroll:true});
+}
+function newTT(){const k=tf.k==='M'?pick(['A','F']):tf.k,f=rint(1,3),[A,B]=pair(tf.l);return {k,f,A,B,st:0,rev:{},bad:''}}
+function tafel(){
+  const L=['A','F','M'],LN={A:'Anwenden',F:'Faktorisieren',M:'Gemischt'};
+  const t=tf.t||(tf.t=newTT()),f=t.f,A=t.A,B=t.B,ex=expand(f,A,B);
+  const ca=s=>`<span class="ca">${s}</span>`,cb=s=>`<span class="cb">${s}</span>`;
+  const tok=(m,role)=>{const on=(role==='a'&&t.st>1)||(role==='b'&&t.st>2);return `<span class="tok ${on?(role==='a'?'ca':'cb'):''} ${t.bad===role?'bad':''}" data-a="tt:${role}">${fm(m)}</span>`};
+  let q,steps='';
+  if(t.k==='A'){
+    const a=tok(A,'a'),b=tok(B,'b');
+    q=f===1?`(${a} + ${b})<sup>2</sup>`:f===2?`(${a} − ${b})<sup>2</sup>`:`(${a} + ${b})(${a} − ${b})`;
+    const qs=['Welche binomische Formel ist das?','Tippe auf a.','Tippe auf b.'];
+    steps+=t.st<3?`<div class="tq">${qs[t.st]}</div>`:'';
+    if(t.st===0)steps+=`<div class="row" style="justify-content:center">${[1,2,3].map(i=>`<button class="ch big2 ${t.bad==='f'+i?'bad':''}" data-a="tf:${i}">${i}. binomische Formel</button>`).join('')}</div>`;
+    if(t.st>0)steps+=`<div class="tq small2">${f}. binomische Formel: ${W(['','(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>','(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup>','(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>'][f])}</div>`;
+    if(t.st>=3){
+      const rows=[[`${ca('a')}<sup>2</sup> =`,`${comp(A)?`(${ca(fm(A))})<sup>2</sup> = `:''}${fm(sq(A))}`,'r1']];
+      if(f!==3)rows.push([`2${ca('a')}${cb('b')} =`,`2 · ${ca(fm(A))} · ${cb(fm(B))} = ${fm(scale(mul(A,B),2))}`,'r2']);
+      rows.push([`${cb('b')}<sup>2</sup> =`,`${comp(B)?`(${cb(fm(B))})<sup>2</sup> = `:''}${fm(sq(B))}`,'r3']);
+      rows.push([`${W(prodHTML(f,A,B))} =`,poly(ex),'r4']);
+      steps+=`<div class="tq">${ca('a')} = ${W(ca(fm(A)))}, &nbsp; ${cb('b')} = ${W(cb(fm(B)))}</div>`+rows.map(r=>box(t,r[0],r[1],r[2])).join('');
+    }
+  }else{
+    const terms=ex.map((m,i)=>({m,role:i===0?'a2':i===ex.length-1?'b2':'m'}));
+    q=terms.map((x,i)=>{const s=i===0?'':(x.m.c<0?' − ':' + ');const on=(x.role==='a2'&&t.st>0)||(x.role==='b2'&&t.st>1);
+      return s+`<span class="tok ${on?(x.role==='a2'?'ca':'cb'):''} ${t.bad===x.role?'bad':''}" data-a="tt:${x.role}">${fm(absM(x.m))}</span>`}).join('');
+    const qs=['Tippe auf a².','Tippe auf b².'];
+    if(t.st<2)steps+=`<div class="tq">${qs[t.st]}</div>`;
+    if(t.st>=2){
+      const rows=[[`${ca('a')} =`,`${fm(A)}, &nbsp;denn ${pw(A)} = ${fm(sq(A))}`,'r1'],[`${cb('b')} =`,`${fm(B)}, &nbsp;denn ${pw(B)} = ${fm(absM(ex[ex.length-1]))}`,'r2']];
+      if(f!==3)rows.push([`Prüfen: 2${ca('a')}${cb('b')} =`,`2 · ${ca(fm(A))} · ${cb(fm(B))} = ${fm(scale(mul(A,B),2))} &nbsp;✓ passt`,'r3']);
+      rows.push([`${W(poly(ex))} =`,prodHTML(f,A,B),'r4']);
+      steps+=rows.map(r=>box(t,r[0],r[1],r[2])).join('');
+    }
+  }
+  app.innerHTML=`<div class="top"><button class="sec" data-a="home">← Stadt</button><h2 style="margin:0">Tafel-Modus</h2></div>
+  <div class="sel2">${L.map(k=>`<button class="${tf.k===k?'on':''}" data-a="tk:${k}">${LN[k]}</button>`).join('')}<span style="width:12px"></span>${[1,2,3].map(l=>`<button class="${tf.l===l?'on':''}" data-a="tl:${l}">${'★'.repeat(l)}</button>`).join('')}<span style="flex:1"></span><button class="sec" data-a="tall">Alles aufdecken</button><button class="pri" data-a="tnew">Neue Aufgabe →</button></div>
+  <div class="tboard"><div class="tbig">${W(q)}</div>${steps}</div>
+  <p class="small">Schreibt eure Antwort mit dem Stift in das leere Feld. Tippt dann auf das Feld, um die Lösung zu zeigen.</p>`;
+}
+function box(t,l,v,id){return `<div class="tl"><span class="tlab">${W(l)}</span><div class="tbox ${t.rev[id]?'on':''}" data-a="tr:${id}">${t.rev[id]?W(v):''}</div></div>`}
+function render(){({home,menu,task,tafel})[view]();window.scrollTo?.(0,0)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function finish(){
+  T.fin=true;const p=T.helped?0:(T.kind[0]==='D'?2:T.lvl);const before=Math.floor(st.pts/3);
+  const sk=T.key+T.lvl;streak[sk]=p?(streak[sk]||0)+1:0;T.streak=streak[sk];
+  if(p){st.pts+=p;st.cnt[T.key]=(st.cnt[T.key]||0)+1}save();
+  const after=Math.floor(st.pts/3);if(after>before)setTimeout(()=>toast(cityState(after,st.seed).last),300);
+}
+
+/* ---------- Bedienung ---------- */
+app.addEventListener('focusin',e=>{if(e.target.classList.contains('mi'))lastIn=e.target});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('mi')){e.preventDefault();doCheck()}});
+function doCheck(v){
+  const s=T.steps[T.step],S=STEPS[s],r=S.check(T,v),fb=document.getElementById('fb');
+  if(r.ok){T.tries=0;if(r.fin){finish()}else T.step++;
+    task();const nf=document.getElementById('fb');if(nf&&!T.fin){nf.className='fb ok';nf.textContent=r.msg}
+    else if(T.fin){const st2=app.querySelectorAll('.st');const last=st2[st2.length-1];if(last&&r.msg){const x=document.createElement('div');x.className='fb ok';x.textContent=r.msg;last.appendChild(x)}}
+  }else{T.tries++;if(fb){fb.className='fb bad';fb.innerHTML=r.msg}const sh=app.querySelector('[data-a=show]');if(sh&&T.tries>=2)sh.hidden=false}
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const [a,x,y]=b.dataset.a.split(':');
+  if(a==='home'){view='home';render()}
+  else if(a==='menu'){area=x;view='menu';render()}
+  else if(a==='go'){T=newTask(x,+y);view='task';render()}
+  else if(a==='next'){T=newTask(T.key,T.lvl);render()}
+  else if(a==='check')doCheck();
+  else if(a==='pick'){const s=T.steps[T.step];doCheck(s==='det'?x:+x)}
+  else if(a==='fit')doCheck(+x);
+  else if(a==='tg'){const v=b.dataset.v==='+'?'-':'+';b.dataset.v=v;b.textContent=v==='-'?'−':'+';b.classList.remove('ok','bad')}
+  else if(a==='sgn'){const g=T.ans.sg;g[+x]=g[+x]==='+'?'-':'+';b.textContent=SG(g[+x])}
+  else if(a==='as'){T.ans.as[x]=+y;b.parentElement.querySelectorAll('.ch').forEach(c=>c.classList.toggle('sel',c===b))}
+  else if(a==='key'){const t=lastIn||app.querySelector('.st:not(.done) .mi');if(t){t.value+=x;t.focus()}}
+  else if(a==='hint'){app.querySelector('.task')?.classList.add('showlab');const fb=document.getElementById('fb');fb.className='fb tip';fb.textContent='Tipp: '+STEPS[T.steps[T.step]].hint}
+  else if(a==='show'){T.helped=true;const s=T.steps[T.step],v=STEPS[s].solve(T);doCheck(s==='check'?(eq(absM(T.terms[1]),scale(mul(T.ans.a,T.ans.b),2))?1:0):v)}
+  else if(a==='copy'){const c=encode(st);navigator.clipboard?.writeText(c).then(()=>toast('Code kopiert: '+c),()=>toast('Bitte abschreiben: '+c))}
+  else if(a==='loadCode'){const s=decode(document.getElementById('codeIn').value);const fb=document.getElementById('hfb');
+    if(s){st=s;save();render();toast('Willkommen zurück in deiner Stadt!')}else{fb.className='fb bad';fb.textContent='Dieser Code ist ungültig. Prüfe, ob du ihn richtig abgeschrieben hast.'}}
+  else if(a==='tafel'){view='tafel';render()}
+  else if(a==='tk'){tf.k=x;tf.t=null;render()}
+  else if(a==='tl'){tf.l=+x;tf.t=null;render()}
+  else if(a==='tnew'){tf.t=null;render()}
+  else if(a==='tall'){const t=tf.t;t.st=t.k==='A'?3:2;t.rev={r1:1,r2:1,r3:1,r4:1};t.bad='';tafel()}
+  else if(a==='tf'){const t=tf.t;if(+x===t.f){t.st=1;t.bad=''}else t.bad='f'+x;tafel()}
+  else if(a==='tt'){const t=tf.t;const want=t.k==='A'?['','a','b'][t.st]:['a2','b2'][t.st];if(!want){return}if(x===want){t.st++;t.bad=''}else t.bad=t.k==='A'?x+'':x;tafel()}
+  else if(a==='tr'){const t=tf.t;t.rev[x]=!t.rev[x];tafel()}
+});
+load();
+window.claude?.hot?.snapshot?.(()=>({st}));
+const start=d=>{if(d&&d.st&&typeof d.st.pts==='number')st=d.st;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
